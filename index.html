@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hellio — Vocabulaire BTP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00A651;
+    --green-dark: #007A3D;
+    --green-light: #E6F7EE;
+    --green-mid: #52C98B;
+    --charcoal: #1A1F2E;
+    --grey: #6B7280;
+    --grey-light: #F4F6F8;
+    --white: #FFFFFF;
+    --orange: #FF6B35;
+    --blue: #1E6BFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--grey-light);
+    color: var(--charcoal);
+    min-height: 100vh;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    background: var(--charcoal);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--white);
+  }
+
+  .logo-dot {
+    width: 10px; height: 10px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity:1; }
+    50% { transform: scale(1.4); opacity:.7; }
+  }
+
+  .header-badge {
+    background: var(--green);
+    color: white;
+    font-size: .72rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: linear-gradient(135deg, var(--charcoal) 0%, #2a3345 60%, #1e4a32 100%);
+    color: white;
+    padding: 3.5rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,166,81,.25) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,166,81,.15) 0%, transparent 70%);
+    bottom: -80px; left: -50px;
+    pointer-events: none;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: .8rem;
+  }
+
+  .hero h1 span { color: var(--green-mid); }
+
+  .hero p {
+    font-size: 1rem;
+    color: rgba(255,255,255,.7);
+    max-width: 520px;
+    margin: 0 auto 1.8rem;
+    line-height: 1.6;
+  }
+
+  .progress-bar-wrap {
+    background: rgba(255,255,255,.15);
+    border-radius: 20px;
+    height: 8px;
+    max-width: 400px;
+    margin: 0 auto 0.5rem;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--green-mid));
+    border-radius: 20px;
+    transition: width .6s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+
+  .progress-label {
+    font-size: .78rem;
+    color: rgba(255,255,255,.55);
+  }
+
+  /* ---- NAV TABS ---- */
+  .nav-tabs {
+    display: flex;
+    gap: .5rem;
+    padding: 1.2rem 1.5rem;
+    background: white;
+    overflow-x: auto;
+    border-bottom: 2px solid var(--grey-light);
+    scrollbar-width: none;
+  }
+
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 7px 18px;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    background: var(--grey-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+    color: var(--grey);
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover { border-color: var(--green); color: var(--green); }
+
+  .tab-btn.active {
+    background: var(--green);
+    color: white;
+    font-weight: 600;
+  }
+
+  /* ---- MAIN CONTENT ---- */
+  .main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* ---- SECTION ---- */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeUp .35s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: .4rem;
+    color: var(--charcoal);
+  }
+
+  .section-intro {
+    color: var(--grey);
+    font-size: .9rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  /* ---- GLOSSARY GRID ---- */
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    background: white;
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
+    border: 1.5px solid #E8EDF2;
+    cursor: pointer;
+    transition: all .22s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--green);
+    border-radius: 4px 0 0 4px;
+    transform: scaleY(0);
+    transition: transform .22s;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0,166,81,.12);
+    border-color: var(--green-mid);
+  }
+
+  .card:hover::before { transform: scaleY(1); }
+
+  .card-term {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--charcoal);
+    margin-bottom: .35rem;
+  }
+
+  .card-category {
+    font-size: .7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    padding: 2px 8px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-bottom: .6rem;
+  }
+
+  .cat-structure { background: #EEF4FF; color: var(--blue); }
+  .cat-energie   { background: var(--green-light); color: var(--green-dark); }
+  .cat-chantier  { background: #FFF3EE; color: var(--orange); }
+  .cat-isolation { background: #F0F9F4; color: #2D8A5F; }
+  .cat-reglementation { background: #FEF9EC; color: #B07A00; }
+  .cat-equipement { background: #F3EEFF; color: #7C3AED; }
+
+  .card-def {
+    font-size: .84rem;
+    color: var(--grey);
+    line-height: 1.55;
+    display: none;
+  }
+
+  .card.open .card-def { display: block; animation: fadeUp .2s ease; }
+
+  .card-toggle {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--grey-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .75rem;
+    color: var(--grey);
+    transition: all .2s;
+  }
+
+  .card:hover .card-toggle { background: var(--green-light); color: var(--green); }
+  .card.open .card-toggle { background: var(--green); color: white; transform: rotate(45deg); }
+
+  /* ---- SEARCH ---- */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 12px 44px 12px 16px;
+    border: 2px solid #E8EDF2;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .92rem;
+    outline: none;
+    transition: border .2s;
+    background: white;
+  }
+
+  .search-input:focus { border-color: var(--green); }
+
+  .search-icon {
+    position: absolute;
+    right: 14px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--grey);
+    font-size: 1rem;
+  }
+
+  /* ---- QUIZ ---- */
+  .quiz-container { max-width: 640px; margin: 0 auto; }
+
+  .quiz-score-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-radius: 12px;
+    padding: 1rem 1.4rem;
+    margin-bottom: 1.5rem;
+    border: 1.5px solid #E8EDF2;
+  }
+
+  .score-item { text-align: center; }
+  .score-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--charcoal);
+  }
+
+  .score-num.green { color: var(--green); }
+  .score-num.red   { color: #EF4444; }
+
+  .score-label { font-size: .72rem; color: var(--grey); text-transform: uppercase; letter-spacing: .05em; }
+
+  .quiz-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1.5px solid #E8EDF2;
+    box-shadow: 0 4px 20px rgba(0,0,0,.05);
+  }
+
+  .quiz-progress {
+    font-size: .78rem;
+    color: var(--grey);
+    margin-bottom: .8rem;
+  }
+
+  .quiz-question {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+    color: var(--charcoal);
+  }
+
+  .quiz-options { display: flex; flex-direction: column; gap: .7rem; }
+
+  .quiz-option {
+    padding: .9rem 1.2rem;
+    border: 2px solid #E8EDF2;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: .9rem;
+    transition: all .18s;
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    text-align: left;
+    color: var(--charcoal);
+  }
+
+  .quiz-option:hover:not(:disabled) {
+    border-color: var(--green);
+    background: var(--green-light);
+    color: var(--green-dark);
+  }
+
+  .quiz-option.correct {
+    border-color: var(--green);
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-weight: 600;
+  }
+
+  .quiz-option.wrong {
+    border-color: #EF4444;
+    background: #FEF2F2;
+    color: #B91C1C;
+  }
+
+  .quiz-option:disabled { cursor: default; }
+
+  .quiz-feedback {
+    margin-top: 1rem;
+    padding: .9rem 1.2rem;
+    border-radius: 10px;
+    font-size: .88rem;
+    line-height: 1.5;
+    display: none;
+  }
+
+  .quiz-feedback.show { display: block; animation: fadeUp .2s ease; }
+  .quiz-feedback.correct { background: var(--green-light); color: var(--green-dark); border-left: 4px solid var(--green); }
+  .quiz-feedback.wrong   { background: #FEF2F2; color: #B91C1C; border-left: 4px solid #EF4444; }
+
+  .quiz-next-btn {
+    margin-top: 1.2rem;
+    padding: .75rem 2rem;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .9rem;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+    display: none;
+    width: 100%;
+  }
+
+  .quiz-next-btn.show { display: block; animation: fadeUp .2s ease; }
+  .quiz-next-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+  /* ---- FLASHCARDS ---- */
+  .flashcard-wrap {
+    perspective: 1000px;
+    max-width: 480px;
+    margin: 0 auto 2rem;
+    height: 220px;
+    cursor: pointer;
+  }
+
+  .flashcard-inner {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform .55s cubic-bezier(.4,0,.2,1);
+  }
+
+  .flashcard-wrap.flipped .flashcard-inner { transform: rotateY(180deg); }
+
+  .flashcard-face {
+    position: absolute;
+    width: 100%; height: 100%;
+    border-radius: 20px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 2rem;
+    backface-visibility: hidden;
+    text-align: center;
+  }
+
+  .flashcard-front {
+    background: linear-gradient(135deg, var(--charcoal), #2a3345);
+    color: white;
+    border: 2px solid rgba(0,166,81,.3);
+  }
+
+  .flashcard-back {
+    background: linear-gradient(135deg, var(--green-dark), var(--green));
+    color: white;
+    transform: rotateY(180deg);
+  }
+
+  .flashcard-label {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    opacity: .6;
+    margin-bottom: .8rem;
+  }
+
+  .flashcard-term {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: .5rem;
+  }
+
+  .flashcard-hint {
+    font-size: .8rem;
+    opacity: .6;
+    margin-top: .6rem;
+  }
+
+  .flashcard-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .fc-btn {
+    padding: .6rem 1.5rem;
+    border-radius: 10px;
+    border: 2px solid var(--green);
+    background: transparent;
+    color: var(--green);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .84rem;
+    cursor: pointer;
+    transition: all .2s;
+  }
+
+  .fc-btn:hover { background: var(--green); color: white; }
+  .fc-btn.primary { background: var(--green); color: white; }
+  .fc-btn.primary:hover { background: var(--green-dark); }
+
+  .flashcard-counter {
+    text-align: center;
+    color: var(--grey);
+    font-size: .82rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ---- ACRONYMES ---- */
+  .acro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .acro-card {
+    background: white;
+    border-radius: 14px;
+    padding: 1.2rem;
+    border: 1.5px solid #E8EDF2;
+    transition: all .2s;
+  }
+
+  .acro-card:hover {
+    border-color: var(--green);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,166,81,.1);
+  }
+
+  .acro-abbr {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: .3rem;
+  }
+
+  .acro-full {
+    font-size: .85rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: .4rem;
+  }
+
+  .acro-desc {
+    font-size: .78rem;
+    color: var(--grey);
+    line-height: 1.5;
+  }
+
+  /* ---- RESULT ---- */
+  .quiz-result {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    background: white;
+    border-radius: 16px;
+    border: 1.5px solid #E8EDF2;
+    display: none;
+  }
+
+  .result-emoji { font-size: 4rem; margin-bottom: 1rem; }
+  .result-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: .5rem;
+  }
+
+  .result-sub { color: var(--grey); font-size: .92rem; margin-bottom: 1.5rem; }
+
+  .result-score-big {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .restart-btn {
+    padding: .8rem 2.4rem;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all .2s;
+  }
+
+  .restart-btn:hover { background: var(--green-dark); transform: translateY(-2px); }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 600px) {
+    .glossary-grid { grid-template-columns: 1fr; }
+    .acro-grid { grid-template-columns: 1fr; }
+    .hero { padding: 2.5rem 1.2rem 2rem; }
+  }
+
+  .empty-msg {
+    text-align: center;
+    padding: 3rem;
+    color: var(--grey);
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    Hellio
+  </div>
+  <div class="header-badge">Formation Stagiaire</div>
+</header>
+
+<section class="hero">
+  <h1>Vocabulaire du <span>BTP</span><br>& de la Rénovation Énergétique</h1>
+  <p>Maîtrise les termes essentiels du bâtiment pour démarrer ta mission chez Hellio avec confiance.</p>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+  <div class="progress-label" id="progressLabel">0 terme découvert</div>
+</section>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="showSection('glossaire')">📚 Glossaire</button>
+  <button class="tab-btn" onclick="showSection('flashcards')">🃏 Flashcards</button>
+  <button class="tab-btn" onclick="showSection('quiz')">✏️ Quiz</button>
+  <button class="tab-btn" onclick="showSection('acronymes')">🔤 Acronymes</button>
+</nav>
+
+<main class="main">
+
+  <!-- ===== GLOSSAIRE ===== -->
+  <div id="section-glossaire" class="section active">
+    <h2 class="section-title">Glossaire BTP</h2>
+    <p class="section-intro">Clique sur une carte pour voir la définition. Explore par catégorie grâce aux filtres.</p>
+    <div class="search-wrap">
+      <input class="search-input" type="text" id="searchInput" placeholder="Rechercher un terme..." oninput="filterCards()">
+      <span class="search-icon">🔍</span>
+    </div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem;" id="filterBtns">
+      <button class="tab-btn active" onclick="filterCategory('all', this)">Tous</button>
+      <button class="tab-btn" onclick="filterCategory('structure', this)">🏗️ Structure</button>
+      <button class="tab-btn" onclick="filterCategory('energie', this)">⚡ Énergie</button>
+      <button class="tab-btn" onclick="filterCategory('isolation', this)">🧱 Isolation</button>
+      <button class="tab-btn" onclick="filterCategory('chantier', this)">👷 Chantier</button>
+      <button class="tab-btn" onclick="filterCategory('reglementation', this)">📋 Réglementation</button>
+      <button class="tab-btn" onclick="filterCategory('equipement', this)">🔧 Équipement</button>
+    </div>
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </div>
+
+  <!-- ===== FLASHCARDS ===== -->
+  <div id="section-flashcards" class="section">
+    <h2 class="section-title">Flashcards</h2>
+    <p class="section-intro">Clique sur la carte pour révéler la définition. Navigue pour revoir tous les termes.</p>
+    <div class="flashcard-counter" id="fcCounter">Carte 1 / 30</div>
+    <div class="flashcard-wrap" id="flashcard" onclick="flipCard()">
+      <div class="flashcard-inner" id="flashcardInner">
+        <div class="flashcard-face flashcard-front">
+          <div class="flashcard-label">Terme BTP</div>
+          <div class="flashcard-term" id="fcTerm">—</div>
+          <div class="flashcard-hint">👆 Clique pour voir la définition</div>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <div class="flashcard-label">Définition</div>
+          <div style="font-size:.95rem;line-height:1.6;" id="fcDef">—</div>
+        </div>
+      </div>
+    </div>
+    <div class="flashcard-controls">
+      <button class="fc-btn" onclick="prevCard()">← Précédent</button>
+      <button class="fc-btn primary" onclick="nextCard()">Suivant →</button>
+    </div>
+    <div style="text-align:center;">
+      <button class="fc-btn" onclick="shuffleCards()" style="border-color:var(--orange);color:var(--orange);">🔀 Mélanger</button>
+    </div>
+  </div>
+
+  <!-- ===== QUIZ ===== -->
+  <div id="section-quiz" class="section">
+    <h2 class="section-title">Quiz BTP</h2>
+    <p class="section-intro">Teste tes connaissances ! 20 questions variées tirées aléatoirement — définitions, mises en situation, vrai/faux et plus encore.</p>
+    <div class="quiz-container">
+      <div class="quiz-score-bar" id="quizScoreBar">
+        <div class="score-item">
+          <div class="score-num" id="qTotal">0</div>
+          <div class="score-label">Questions</div>
+        </div>
+        <div class="score-item">
+          <div class="score-num green" id="qCorrect">0</div>
+          <div class="score-label">Correctes</div>
+        </div>
+        <div class="score-item">
+          <div class="score-num red" id="qWrong">0</div>
+          <div class="score-label">Erreurs</div>
+        </div>
+      </div>
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-progress" id="quizProgress">Question 1 / 10</div>
+        <div class="quiz-question" id="quizQuestion">Chargement...</div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <button class="quiz-next-btn" id="quizNextBtn" onclick="nextQuestion()">Question suivante →</button>
+      </div>
+      <div class="quiz-result" id="quizResult">
+        <div class="result-emoji" id="resultEmoji">🎉</div>
+        <div class="result-title" id="resultTitle">Bravo !</div>
+        <div class="result-sub" id="resultSub">Voici ton score</div>
+        <div class="result-score-big" id="resultScore">0/10</div>
+        <button class="restart-btn" onclick="startQuiz()">🔄 Rejouer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ACRONYMES ===== -->
+  <div id="section-acronymes" class="section">
+    <h2 class="section-title">Acronymes & Abréviations</h2>
+    <p class="section-intro">Le secteur de la rénovation énergétique et du BTP est truffé de sigles. Voici les principaux.</p>
+    <div class="acro-grid" id="acroGrid"></div>
+  </div>
+
+</main>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const glossaryData = [
+  // STRUCTURE
+  { term: "Maître d'ouvrage (MOA)", cat: "structure", def: "Le client qui commande les travaux et finance le projet. Il définit les besoins et réceptionne l'ouvrage final." },
+  { term: "Maître d'œuvre (MOE)", cat: "structure", def: "Le professionnel (architecte, bureau d'études) qui conçoit et pilote techniquement la réalisation du projet pour le compte du MOA." },
+  { term: "Bureau d'études thermiques (BET)", cat: "structure", def: "Structure spécialisée qui calcule les besoins en chauffage, refroidissement et ventilation d'un bâtiment pour optimiser sa performance énergétique." },
+  { term: "Lot technique", cat: "structure", def: "Ensemble de travaux confiés à une seule entreprise dans le cadre d'un marché de construction (plomberie, électricité, menuiserie, etc.)." },
+  { term: "Réception des travaux", cat: "structure", def: "Acte juridique par lequel le MOA accepte l'ouvrage livré par l'entreprise. Marque le début des garanties légales." },
+  { term: "CCTP", cat: "structure", def: "Cahier des Clauses Techniques Particulières : document contractuel qui détaille les spécifications techniques d'un marché de travaux." },
+  { term: "Plan d'exécution", cat: "structure", def: "Documents graphiques et techniques détaillés qui permettent la réalisation concrète des travaux sur chantier." },
+  // ENERGIE
+  { term: "DPE", cat: "energie", def: "Diagnostic de Performance Énergétique : document obligatoire qui évalue la consommation d'énergie et les émissions de CO₂ d'un logement, de l'étiquette A (excellent) à G (passoire)." },
+  { term: "Passoire thermique", cat: "energie", def: "Logement classé F ou G au DPE, caractérisé par de très mauvaises performances énergétiques et des factures élevées." },
+  { term: "BBC", cat: "energie", def: "Bâtiment Basse Consommation : logement dont la consommation d'énergie primaire est inférieure à 50 kWh/m²/an (label RE2020)." },
+  { term: "Énergie primaire", cat: "energie", def: "Énergie directement extraite de la nature (pétrole, gaz, soleil…) avant toute transformation. Sert de base au calcul du DPE." },
+  { term: "Énergie finale", cat: "energie", def: "Énergie effectivement consommée par l'utilisateur (gaz sur la facture, kWh électriques). Différente de l'énergie primaire par un coefficient de conversion." },
+  { term: "CEE", cat: "energie", def: "Certificats d'Économies d'Énergie : dispositif obligeant les fournisseurs d'énergie à financer des travaux d'économies d'énergie. Hellio est acteur majeur de ce marché." },
+  { term: "MaPrimeRénov'", cat: "energie", def: "Aide de l'État pour financer des travaux de rénovation énergétique, versée par l'ANAH. Son montant varie selon les revenus et les travaux réalisés." },
+  { term: "Audit énergétique", cat: "energie", def: "Étude approfondie des consommations d'un bâtiment, réalisée par un expert, qui propose des scénarios de rénovation chiffrés et priorisés." },
+  // ISOLATION
+  { term: "ITE", cat: "isolation", def: "Isolation Thermique par l'Extérieur : technique consistant à poser un isolant sur la façade extérieure du bâtiment, très efficace car elle évite les ponts thermiques." },
+  { term: "ITI", cat: "isolation", def: "Isolation Thermique par l'Intérieur : pose d'isolant sur les murs intérieurs. Plus simple à mettre en œuvre mais réduit légèrement la surface habitable." },
+  { term: "Pont thermique", cat: "isolation", def: "Zone de faiblesse dans l'enveloppe d'un bâtiment par où la chaleur s'échappe, généralement aux jonctions (plancher/mur, menuiserie/mur)." },
+  { term: "Résistance thermique (R)", cat: "isolation", def: "Capacité d'un matériau à s'opposer au passage de la chaleur. Plus la valeur R est élevée (ex. R=7), plus l'isolation est performante." },
+  { term: "Pare-vapeur", cat: "isolation", def: "Membrane étanche à la vapeur d'eau placée côté chaud de l'isolant pour éviter les condensations et les problèmes d'humidité dans les parois." },
+  { term: "Combles perdus", cat: "isolation", def: "Espace sous toiture non aménagé et non accessible. L'isolation se fait par soufflage ou en rouleaux sur le plancher des combles." },
+  { term: "Laine de verre / laine de roche", cat: "isolation", def: "Isolants minéraux très courants en BTP. La laine de roche offre de meilleures performances acoustiques et une meilleure résistance au feu." },
+  // CHANTIER
+  { term: "AMO", cat: "chantier", def: "Assistance à Maîtrise d'Ouvrage : prestataire qui aide le MOA à définir ses besoins, suivre les travaux et contrôler la qualité d'exécution." },
+  { term: "OPC", cat: "chantier", def: "Ordonnancement, Pilotage et Coordination : mission de planification et coordination des différents corps de métier sur un chantier." },
+  { term: "DICT", cat: "chantier", def: "Déclaration d'Intention de Commencement de Travaux : document obligatoire avant tout chantier pour connaître l'emplacement des réseaux enterrés (gaz, électricité…)." },
+  { term: "PV de réception", cat: "chantier", def: "Procès-verbal signé lors de la réception des travaux. Il consigne les éventuelles réserves (malfaçons, travaux inachevés)." },
+  { term: "Levée de réserves", cat: "chantier", def: "Correction des défauts constatés lors de la réception. Une fois toutes les réserves corrigées et vérifiées, le PV de levée est signé." },
+  { term: "Rétention de garantie", cat: "chantier", def: "Somme (5% du marché) conservée par le MOA jusqu'à la levée des réserves pour s'assurer de la bonne finition des travaux." },
+  // REGLEMENTATION
+  { term: "RE2020", cat: "reglementation", def: "Réglementation Environnementale 2020 : réglementation applicable aux bâtiments neufs depuis 2022. Intègre des exigences renforcées en énergie et en impact carbone." },
+  { term: "RT2012", cat: "reglementation", def: "Réglementation Thermique 2012 : ancienne réglementation pour les bâtiments neufs, remplacée par la RE2020. Elle plafonnait la consommation à 50 kWh/m²/an." },
+  { term: "Garantie décennale", cat: "reglementation", def: "Assurance obligatoire couvrant pendant 10 ans les dommages compromettant la solidité de l'ouvrage ou le rendant impropre à sa destination." },
+  { term: "Garantie de parfait achèvement", cat: "reglementation", def: "Obligation pour l'entreprise de corriger tous les désordres signalés dans l'année suivant la réception des travaux." },
+  { term: "RGE", cat: "reglementation", def: "Reconnu Garant de l'Environnement : qualification obligatoire pour les entreprises dont les clients souhaitent bénéficier des aides à la rénovation (CEE, MaPrimeRénov')." },
+  // EQUIPEMENT
+  { term: "PAC", cat: "equipement", def: "Pompe À Chaleur : système de chauffage très efficace qui extrait les calories de l'air, de l'eau ou du sol. Son COP est généralement supérieur à 3." },
+  { term: "COP", cat: "equipement", def: "Coefficient de Performance : rapport entre l'énergie produite par une PAC et l'énergie électrique consommée. Un COP de 4 signifie 4 kWh de chaleur pour 1 kWh électrique." },
+  { term: "VMC", cat: "equipement", def: "Ventilation Mécanique Contrôlée : système qui assure le renouvellement d'air d'un logement. La VMC double flux récupère la chaleur de l'air extrait." },
+  { term: "Chaudière à condensation", cat: "equipement", def: "Chaudière haute performance qui récupère la chaleur des fumées de combustion (vapeur d'eau) pour préchauffer l'eau, atteignant des rendements supérieurs à 100%." },
+  { term: "Panneaux solaires thermiques", cat: "equipement", def: "Capteurs qui utilisent l'énergie solaire pour chauffer l'eau chaude sanitaire ou le chauffage. À distinguer des panneaux photovoltaïques qui produisent de l'électricité." },
+  { term: "Ballon thermodynamique", cat: "equipement", def: "Chauffe-eau qui fonctionne comme une mini-PAC pour produire l'eau chaude sanitaire. Très économique, il consomme 3 fois moins qu'un chauffe-eau classique." },
+];
+
+const acronymes = [
+  { abbr: "DPE", full: "Diagnostic de Performance Énergétique", desc: "Obligatoire à la vente ou location d'un bien. Classe de A à G." },
+  { abbr: "CEE", full: "Certificats d'Économies d'Énergie", desc: "Mécanisme de financement des travaux de rénovation. Cœur de métier Hellio." },
+  { abbr: "ANAH", full: "Agence Nationale de l'Habitat", desc: "Distribue MaPrimeRénov' et autres subventions pour la rénovation." },
+  { abbr: "RGE", full: "Reconnu Garant de l'Environnement", desc: "Qualification obligatoire pour accéder aux aides de l'État." },
+  { abbr: "MOA", full: "Maître d'Ouvrage", desc: "Le client commanditaire des travaux." },
+  { abbr: "MOE", full: "Maître d'Œuvre", desc: "Le pilote technique du projet (architecte, BET…)." },
+  { abbr: "PAC", full: "Pompe À Chaleur", desc: "Système de chauffage à haute efficacité énergétique." },
+  { abbr: "VMC", full: "Ventilation Mécanique Contrôlée", desc: "Assure le renouvellement d'air du logement." },
+  { abbr: "ITE", full: "Isolation Thermique par l'Extérieur", desc: "Isolation posée sur les façades extérieures du bâtiment." },
+  { abbr: "ITI", full: "Isolation Thermique par l'Intérieur", desc: "Isolation posée à l'intérieur, sans modifier les façades." },
+  { abbr: "BBC", full: "Bâtiment Basse Consommation", desc: "Label pour les bâtiments très économes en énergie." },
+  { abbr: "RE2020", full: "Réglementation Environnementale 2020", desc: "Réglementation neuve depuis 2022, intégrant le carbone." },
+  { abbr: "RT2012", full: "Réglementation Thermique 2012", desc: "Ancienne réglementation pour le neuf, remplacée par RE2020." },
+  { abbr: "BET", full: "Bureau d'Études Thermiques", desc: "Calcule les besoins énergétiques d'un bâtiment." },
+  { abbr: "CCTP", full: "Cahier des Clauses Techniques Particulières", desc: "Document contractuel détaillant les spécifications techniques." },
+  { abbr: "AMO", full: "Assistance à Maîtrise d'Ouvrage", desc: "Conseille et assiste le client tout au long du projet." },
+  { abbr: "OPC", full: "Ordonnancement, Pilotage, Coordination", desc: "Mission de planification des corps de métier sur chantier." },
+  { abbr: "DICT", full: "Déclaration d'Intention de Commencement de Travaux", desc: "Obligatoire avant travaux pour repérer les réseaux enterrés." },
+  { abbr: "COP", full: "Coefficient of Performance", desc: "Mesure l'efficacité d'une pompe à chaleur." },
+  { abbr: "ECS", full: "Eau Chaude Sanitaire", desc: "L'eau chaude destinée à l'usage domestique (douche, cuisine)." },
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let openedCards = new Set();
+let currentCat = 'all';
+let currentSearch = '';
+let fcIndex = 0;
+let fcData = [...glossaryData];
+let quizQuestions = [];
+let quizIndex = 0;
+let quizCorrect = 0;
+let quizWrong = 0;
+let quizAnswered = false;
+
+// ============================================================
+// INIT
+// ============================================================
+window.onload = function() {
+  renderGlossary();
+  renderFlashcard();
+  renderAcronymes();
+  startQuiz();
+};
+
+// ============================================================
+// TABS
+// ============================================================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ============================================================
+// GLOSSARY
+// ============================================================
+function renderGlossary() {
+  const grid = document.getElementById('glossaryGrid');
+  const filtered = glossaryData.filter(item => {
+    const matchCat = currentCat === 'all' || item.cat === currentCat;
+    const matchSearch = item.term.toLowerCase().includes(currentSearch) || item.def.toLowerCase().includes(currentSearch);
+    return matchCat && matchSearch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="empty-msg">Aucun terme trouvé 🔍</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map((item, i) => `
+    <div class="card ${openedCards.has(item.term) ? 'open' : ''}" onclick="toggleCard(this, '${item.term.replace(/'/g,"\\'")}')">
+      <span class="card-toggle">+</span>
+      <div class="card-category cat-${item.cat}">${catLabel(item.cat)}</div>
+      <div class="card-term">${item.term}</div>
+      <div class="card-def">${item.def}</div>
+    </div>
+  `).join('');
+}
+
+function catLabel(cat) {
+  const m = { structure:'Structure', energie:'Énergie', isolation:'Isolation', chantier:'Chantier', reglementation:'Réglementation', equipement:'Équipement' };
+  return m[cat] || cat;
+}
+
+function toggleCard(el, term) {
+  el.classList.toggle('open');
+  if (el.classList.contains('open')) {
+    openedCards.add(term);
+  } else {
+    openedCards.delete(term);
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = Math.min(100, Math.round((openedCards.size / glossaryData.length) * 100));
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${openedCards.size} terme${openedCards.size > 1 ? 's' : ''} découvert${openedCards.size > 1 ? 's' : ''} sur ${glossaryData.length}`;
+}
+
+function filterCategory(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('#filterBtns .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGlossary();
+}
+
+function filterCards() {
+  currentSearch = document.getElementById('searchInput').value.toLowerCase();
+  renderGlossary();
+}
+
+// ============================================================
+// FLASHCARDS
+// ============================================================
+function renderFlashcard() {
+  const item = fcData[fcIndex];
+  document.getElementById('fcTerm').textContent = item.term;
+  document.getElementById('fcDef').textContent = item.def;
+  document.getElementById('fcCounter').textContent = `Carte ${fcIndex + 1} / ${fcData.length}`;
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+
+function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+
+function nextCard() {
+  fcIndex = (fcIndex + 1) % fcData.length;
+  renderFlashcard();
+}
+
+function prevCard() {
+  fcIndex = (fcIndex - 1 + fcData.length) % fcData.length;
+  renderFlashcard();
+}
+
+function shuffleCards() {
+  fcData = [...glossaryData].sort(() => Math.random() - .5);
+  fcIndex = 0;
+  renderFlashcard();
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+
+// --- 10 questions rédigées manuellement (types variés) ---
+const manualQuestions = [
+  {
+    question: "Quel label qualifie une entreprise pour que ses clients puissent bénéficier de MaPrimeRénov' ou des CEE ?",
+    correct: "RGE (Reconnu Garant de l'Environnement)",
+    options: ["RGE (Reconnu Garant de l'Environnement)", "BBC (Bâtiment Basse Consommation)", "MOE (Maître d'Œuvre)", "OPC (Ordonnancement, Pilotage, Coordination)"]
+  },
+  {
+    question: "Un logement classé F ou G au DPE est couramment appelé :",
+    correct: "Une passoire thermique",
+    options: ["Une passoire thermique", "Un bâtiment BBC", "Un logement RE2020", "Un lot technique"]
+  },
+  {
+    question: "Quel est le principal avantage de l'ITE (Isolation par l'Extérieur) par rapport à l'ITI ?",
+    correct: "Elle supprime les ponts thermiques sans réduire la surface habitable",
+    options: ["Elle supprime les ponts thermiques sans réduire la surface habitable", "Elle coûte moins cher à installer", "Elle est uniquement applicable aux maisons neuves", "Elle améliore seulement l'isolation acoustique"]
+  },
+  {
+    question: "Hellio est un acteur majeur du marché des CEE. Que signifie CEE ?",
+    correct: "Certificats d'Économies d'Énergie",
+    options: ["Certificats d'Économies d'Énergie", "Contrôle Énergétique des Équipements", "Conseil en Efficacité Environnementale", "Commission Européenne de l'Énergie"]
+  },
+  {
+    question: "Qu'est-ce que la garantie décennale couvre ?",
+    correct: "Les dommages compromettant la solidité de l'ouvrage pendant 10 ans après réception",
+    options: ["Les dommages compromettant la solidité de l'ouvrage pendant 10 ans après réception", "Les malfaçons signalées dans l'année suivant la réception", "La consommation énergétique du bâtiment pendant 10 ans", "Les impayés du maître d'ouvrage pendant 10 ans"]
+  },
+  {
+    question: "Un COP de 4 pour une pompe à chaleur signifie :",
+    correct: "Pour 1 kWh d'électricité consommé, la PAC produit 4 kWh de chaleur",
+    options: ["Pour 1 kWh d'électricité consommé, la PAC produit 4 kWh de chaleur", "La PAC consomme 4 fois plus que le chauffage traditionnel", "Le rendement de la PAC est de 40%", "La PAC peut chauffer 4 pièces simultanément"]
+  },
+  {
+    question: "Quelle est la différence entre énergie primaire et énergie finale ?",
+    correct: "L'énergie primaire est extraite de la nature avant transformation ; l'énergie finale est celle réellement consommée par l'utilisateur",
+    options: ["L'énergie primaire est extraite de la nature avant transformation ; l'énergie finale est celle réellement consommée par l'utilisateur", "L'énergie finale est plus chère que l'énergie primaire", "L'énergie primaire désigne uniquement le gaz, l'énergie finale uniquement l'électricité", "Il n'y a aucune différence, ce sont deux termes synonymes"]
+  },
+  {
+    question: "Lors de la réception des travaux, des « réserves » sont émises. Que désignent-elles ?",
+    correct: "Des défauts ou travaux inachevés que l'entreprise doit corriger",
+    options: ["Des défauts ou travaux inachevés que l'entreprise doit corriger", "Une somme d'argent mise de côté par le client", "Des zones de chantier inaccessibles au public", "Des documents administratifs à compléter après livraison"]
+  },
+  {
+    question: "Quelle réglementation thermique a remplacé la RT2012 pour les bâtiments neufs en France ?",
+    correct: "La RE2020",
+    options: ["La RE2020", "La RT2020", "La BBC 2025", "La NF EN 15251"]
+  },
+  {
+    question: "Un ballon thermodynamique est utilisé pour :",
+    correct: "Produire l'eau chaude sanitaire de manière très économique grâce à une mini-PAC intégrée",
+    options: ["Produire l'eau chaude sanitaire de manière très économique grâce à une mini-PAC intégrée", "Chauffer l'ensemble du logement par rayonnement", "Stocker de l'énergie solaire photovoltaïque", "Ventiler les combles perdus en été"]
+  },
+];
+
+function startQuiz() {
+  document.getElementById('quizCard').style.display = 'block';
+  document.getElementById('quizResult').style.display = 'none';
+  quizCorrect = 0; quizWrong = 0; quizIndex = 0;
+  updateScoreBar();
+
+  // Build 10 auto questions from glossary
+  const shuffled = [...glossaryData].sort(() => Math.random() - .5);
+  const autoQ = shuffled.slice(0, 10).map(item => {
+    const wrong = glossaryData.filter(d => d.term !== item.term).sort(() => Math.random() - .5).slice(0, 3).map(d => d.def);
+    const options = [item.def, ...wrong].sort(() => Math.random() - .5);
+    return { question: `Que signifie : "${item.term}" ?`, correct: item.def, options };
+  });
+
+  // Shuffle manual questions and take all 10
+  const manualQ = [...manualQuestions].sort(() => Math.random() - .5);
+
+  // Combine and shuffle the 20 together
+  quizQuestions = [...autoQ, ...manualQ].sort(() => Math.random() - .5);
+
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const q = quizQuestions[quizIndex];
+  quizAnswered = false;
+  document.getElementById('quizProgress').textContent = `Question ${quizIndex + 1} / ${quizQuestions.length}`;
+  document.getElementById('quizQuestion').textContent = q.question;
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizNextBtn').className = 'quiz-next-btn';
+
+  const opts = document.getElementById('quizOptions');
+  opts.innerHTML = q.options.map((opt, i) => `
+    <button class="quiz-option" data-index="${i}">${opt}</button>
+  `).join('');
+
+  opts.querySelectorAll('.quiz-option').forEach(btn => {
+    btn.addEventListener('click', function() { answerQuiz(this); });
+  });
+}
+
+function answerQuiz(btn) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = quizQuestions[quizIndex];
+  const chosen = btn.textContent.trim();
+  const correct = q.correct;
+
+  document.querySelectorAll('.quiz-option').forEach(o => {
+    o.disabled = true;
+    if (o.textContent.trim() === correct) o.classList.add('correct');
+  });
+
+  const fb = document.getElementById('quizFeedback');
+  if (chosen === correct) {
+    quizCorrect++;
+    btn.classList.add('correct');
+    fb.textContent = '✅ Bonne réponse ! ' + correct;
+    fb.className = 'quiz-feedback correct show';
+  } else {
+    quizWrong++;
+    btn.classList.add('wrong');
+    fb.textContent = '❌ Pas tout à fait. La bonne réponse était : ' + correct;
+    fb.className = 'quiz-feedback wrong show';
+  }
+  document.getElementById('qTotal').textContent = quizIndex + 1;
+  updateScoreBar();
+  document.getElementById('quizNextBtn').className = 'quiz-next-btn show';
+}
+
+function updateScoreBar() {
+  document.getElementById('qCorrect').textContent = quizCorrect;
+  document.getElementById('qWrong').textContent = quizWrong;
+}
+
+function nextQuestion() {
+  quizIndex++;
+  if (quizIndex >= quizQuestions.length) {
+    showResult();
+  } else {
+    renderQuizQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('quizCard').style.display = 'none';
+  const r = document.getElementById('quizResult');
+  r.style.display = 'block';
+  const pct = Math.round((quizCorrect / quizQuestions.length) * 100);
+  let emoji = '😅', title = 'Continue à réviser !';
+  if (pct >= 90) { emoji = '🏆'; title = 'Excellent travail !'; }
+  else if (pct >= 70) { emoji = '🎉'; title = 'Bien joué !'; }
+  else if (pct >= 50) { emoji = '👍'; title = 'Pas mal !'; }
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultSub').textContent = `${quizCorrect} bonne${quizCorrect > 1 ? 's' : ''} réponse${quizCorrect > 1 ? 's' : ''} sur ${quizQuestions.length}`;
+  document.getElementById('resultScore').textContent = `${quizCorrect}/${quizQuestions.length}`;
+  r.style.animation = 'fadeUp .4s ease';
+}
+
+// ============================================================
+// ACRONYMES
+// ============================================================
+function renderAcronymes() {
+  document.getElementById('acroGrid').innerHTML = acronymes.map(a => `
+    <div class="acro-card">
+      <div class="acro-abbr">${a.abbr}</div>
+      <div class="acro-full">${a.full}</div>
+      <div class="acro-desc">${a.desc}</div>
+    </div>
+  `).join('');
+}
+</script>
+</body>
+</html>
